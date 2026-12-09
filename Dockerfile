@@ -21,9 +21,10 @@ RUN apt-get update \
     && rm -rf /var/lib/apt/lists/*
 
 # JAVA_HOME robusto a arquitetura (amd64/arm64): resolve o diretório real da
-# JDK a partir do binário `java` e cria um symlink estável em /opt/java.
+# JDK a partir do binário java e cria um symlink estável em /opt/java.
 RUN JAVA_DIR="$(dirname "$(dirname "$(readlink -f "$(command -v java)")")")" \
     && ln -s "${JAVA_DIR}" /opt/java
+
 ENV JAVA_HOME=/opt/java
 ENV PATH="${JAVA_HOME}/bin:${PATH}"
 
@@ -35,17 +36,17 @@ ENV PYTHONDONTWRITEBYTECODE=1 \
     PYTHONHASHSEED=0 \
     PIP_NO_CACHE_DIR=1 \
     PIP_DISABLE_PIP_VERSION_CHECK=1 \
-    # O PySpark usa o mesmo interpretador Python do driver e dos executores.
     PYSPARK_PYTHON=python3 \
     PYSPARK_DRIVER_PYTHON=python3 \
-    # Garante que o pacote em src/ seja importável em qualquer invocação.
-    PYTHONPATH=/app/src
+    PYTHONPATH=/app/src \
+    SPARK_LOCAL_IP=127.0.0.1
 
 WORKDIR /app
 
 # Instala primeiro as dependências (camada cacheável) a partir das versões
 # fixadas. Todas têm wheels manylinux para cp310 — nada é compilado.
 COPY requirements.txt /app/requirements.txt
+
 RUN python -m pip install --upgrade pip \
     && python -m pip install -r /app/requirements.txt
 

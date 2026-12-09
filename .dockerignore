@@ -1,0 +1,20 @@
+# Mantém a imagem enxuta e reprodutível.
+.git
+.github
+.cursor
+.kiro
+**/__pycache__
+**/*.pyc
+.pytest_cache
+.venv
+.venv_test
+# Dados em escala e artefatos da nuvem não entram na imagem de correção.
+aws-lab/data
+aws-lab/evidencias/*.png
+**/*.tfstate
+**/*.tfstate.*
+**/.terraform
+**/terraform.tfvars
+# Saídas temporárias.
+/tmp
+out

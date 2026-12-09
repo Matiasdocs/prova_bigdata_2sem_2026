@@ -1,0 +1,21 @@
+# Modelo de variáveis. Copie para terraform.tfvars e preencha com os SEUS
+# valores do Learner Lab. NÃO versione o terraform.tfvars real (ver .gitignore).
+#
+#   cp terraform.tfvars.example terraform.tfvars
+#
+# O ARN da LabRole aparece no console (IAM → Roles → LabRole) ou via:
+#   aws sts get-caller-identity   (a conta é o número de 12 dígitos)
+#   aws iam get-role --role-name LabRole --query 'Role.Arn' --output text
+
+lab_role_arn = "arn:aws:iam::000000000000:role/LabRole"
+
+# Nome global único — troque o sufixo para evitar colisão.
+bucket_name = "mercadofacil-datalake-SEU-RA-aqui"
+
+# Opcionais (têm default):
+# regiao                 = "us-east-1"
+# glue_database_name     = "mercadofacil_db"
+# glue_job_name          = "mercadofacil-etl"
+# glue_crawler_name      = "mercadofacil-gold-crawler"
+# glue_worker_type       = "G.1X"
+# glue_number_of_workers = 2
